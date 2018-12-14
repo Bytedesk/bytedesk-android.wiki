@@ -1,4 +1,4 @@
-# 萝卜丝·在线客服开发文档
+# 萝卜丝·IM开发文档
 
 > 第一步：在项目build.gradle的 allprojects -> repositories 添加
 
