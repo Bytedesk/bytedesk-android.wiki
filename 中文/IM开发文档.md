@@ -101,176 +101,72 @@ implementation project(':bytedesk-ui')
 
 > 登录接口，默认用户名登录，系统自动生成一串数字作为用户名，其中appkey和企业号需要替换为真实值
 
-```java
-// 需要填写真实的
-final String appkey = "201809171553111";
-final String subdomain = "vip";
-// 登录接口
-BDCoreApi.visitorLogin(getApplicationContext(), appKey, subDomain, new LoginCallback() {
-    @Override
-    public void onSuccess(JSONObject object) {
-        //
-        try {
-            Logger.d("login success message: " + object.get("message") + " status_code:" + object.get("status_code"));
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void onError(JSONObject object) {
-        try {
-            Logger.d("login failed message: " + object.get("message")
-                    + " status_code:" + object.get("status_code")
-                    + " data:" + object.get("data"));
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-});
+```c++
 ```
 
-## 开始会话
+## 联系人接口
 
-- 获取uId: 登录后台->所有设置->客服账号->超级管理员用户的：唯一ID(uId)
-- 获取wId: 登录后台->所有设置->技能组->超级管理员用户的：唯一ID(wId)
+> 获取联系人列表接口
 
-```java
-BDUiApi.visitorStartChatActivity(getContext(), uId, wId, '默认标题');
+```c++
 ```
 
-## 用户信息接口 (可选)
+## 群组接口
 
-总共有三个相关接口：
+> 获取群组列表接口
 
-- 获取用户信息接口：获取用户昵称，以及key/value信息对
-- 设置用户昵称接口：设置用户昵称，可在客服端显示
-- 设置用户任意信息接口：自定义key/value设置用户信息，可在客服端显示查看
-
-> 获取用户信息 (可选)
-
-```java
-BDCoreApi.visitorGetUserInfo(getContext(), new BaseCallback() {
-
-    @Override
-    public void onSuccess(JSONObject object) {
-        try {
-            String nickname = object.getJSONObject("data").getString("nickname");
-            //
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void onError(JSONObject object) {
-        try {
-            Logger.d("get userinfo failed message: " + object.get("message")
-                    + " status_code:" + object.get("status_code")
-                    + " data:" + object.get("data"));
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-});
+```c++
 ```
 
-> 设置用户昵称接口 (可选)
+> 创建群组接口
 
-```java
-// 调用接口设置昵称
-BDCoreApi.visitorSetNickname(getContext(), "nickname", new BaseCallback() {
-    @Override
-    public void onSuccess(JSONObject object) {
-        // 设置昵称成功
-    }
-
-    @Override
-    public void onError(JSONObject object) {
-        // "设置昵称失败"
-    }
-});
+```c++
 ```
 
-> 设置用户任意信息接口 (可选)
+> 进入群聊接口
 
-```java
-BDCoreApi.visitorSetUserinfo(getContext(), "自定义key", "自定义value", new BaseCallback() {
-    @Override
-    public void onSuccess(JSONObject object) {
-        // 设置标签成功
-    }
-
-    @Override
-    public void onError(JSONObject object) {
-        // 设置自定义标签失败
-    }
-});
+```c++
 ```
 
-## 在线状态接口 (可选)
+## 会话接口
 
-提供两个接口：
+> 获取会话列表接口
 
-- 查询某个技能组id的在线状态
-- 查询某个客服uId的在线状态（获取uId: 登录后台->所有设置->客服账号->客服：唯一ID(uId)）
-
-> 获取某个技能组的在线状态：1代表在线，注意需要替换真实参数
-
-```java
-BDCoreApi.visitorGetWorkgroupStatus(getContext(), mDefaultWorkgroupId, new BaseCallback() {
-    @Override
-    public void onSuccess(JSONObject object) {
-        //  获取成功
-        try {
-            String status = object.getJSONObject("data").getString("status");
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void onError(JSONObject object) {
-        // 获取失败
-    }
-});
+```c++
 ```
 
-> 获取某个客服uId的在线状态：注意需要替换真实参数
+> 进入会话接口
 
-```java
-BDCoreApi.visitorGetAgentStatus(getContext(), mDefaultAgentname, new BaseCallback() {
-    @Override
-    public void onSuccess(JSONObject object) {
-        // 获取成功
-        try {
-            String status = object.getJSONObject("data").getString("status");
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void onError(JSONObject object) {
-        // 获取失败
-    }
-});
+```c++
 ```
 
-## 历史会话接口 (可选)
+## 排队接口
 
-> 支持获取用户的所有历史会话
+> 获取排队列表接口
 
-```java
-BDCoreApi.visitorGetThreads(getContext(), new BaseCallback() {
-    @Override
-    public void onSuccess(JSONObject object) {
-        // 获取成功
-    }
+```c++
+```
 
-    @Override
-    public void onError(JSONObject object) {
-        // 获取失败
-    }
-});
+> 接入排队接口
+
+```c++
+```
+
+## 设置接口
+
+> 设置自动回复接口
+
+```c++
+```
+
+> 设置接待状态接口
+
+```c++
+```
+
+## 其他接口
+
+> 退出登录接口
+
+```c++
 ```
