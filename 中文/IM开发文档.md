@@ -28,16 +28,16 @@ allprojects {
 
 ```java
 // 加载核心库
-implementation 'com.bytedesk:core:1.2.1'
+implementation 'com.bytedesk:core:1.2.2'
 // 加载默认UI库
-implementation 'com.bytedesk:ui:1.2.1'
+implementation 'com.bytedesk:ui:1.2.2'
 ```
 
 > 方法二：自定义对话界面UI
 
 ```java
 // 加载核心库
-implementation 'com.bytedesk:core:1.2.1'
+implementation 'com.bytedesk:core:1.2.2'
 // 首先将工程中的bytedesk-ui module加入自己项目
 implementation project(':bytedesk-ui')
 ```
@@ -58,11 +58,45 @@ implementation project(':bytedesk-ui')
 
 ```java
 <!--萝卜丝bytedesk.com代码 开始-->
+<!--对话页面-->
 <activity
     android:name="com.bytedesk.ui.activity.ChatActivity"
     android:screenOrientation="portrait"/>
 
+<!--群组会话详情页-->
+<activity
+    android:name="com.bytedesk.ui.activity.GroupProfileActivity"
+    android:screenOrientation="portrait"/>
+
+<!--联系人列表-->
+<activity
+    android:name="com.bytedesk.ui.activity.ContactActivity"
+    android:screenOrientation="portrait"/>
+
+<!--URL浏览器页面-->
+<activity
+    android:name="com.bytedesk.ui.activity.BrowserActivity"
+    android:screenOrientation="portrait"/>
+
+<!--查看图片-->
+<activity
+    android:name="com.bytedesk.ui.activity.BigImageViewActivity"
+    android:screenOrientation="portrait"/>
+
+<!--长连接service-->
 <service android:name="com.bytedesk.paho.android.service.MqttService"/>
+
+<!-- 完善兼容android N, 24相机访问权限-->
+<!-- FIXME 注意：修改 android:authorities为 ${自己程序的包名applicationId}.provider -->
+<provider
+    android:name="android.support.v4.content.FileProvider"
+    android:authorities="com.bytedesk.demo.provider"
+    android:exported="false"
+    android:grantUriPermissions="true">
+    <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/bytedesk_provider_paths"/>
+</provider>
 <!--./萝卜丝bytedesk.com代码 结束-->
 ```
 
