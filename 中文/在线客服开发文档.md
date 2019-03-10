@@ -58,9 +58,14 @@ implementation project(':bytedesk-ui')
 
 ```java
 <!--萝卜丝bytedesk.com代码 开始-->
+
 <!--对话页面-->
 <activity
     android:name="com.bytedesk.ui.activity.ChatActivity"
+    android:screenOrientation="portrait"/>
+
+<activity
+    android:name="com.bytedesk.ui.activity.ChatWxActivity"
     android:screenOrientation="portrait"/>
 
 <!--群组会话详情页-->
@@ -68,9 +73,14 @@ implementation project(':bytedesk-ui')
     android:name="com.bytedesk.ui.activity.GroupProfileActivity"
     android:screenOrientation="portrait"/>
 
+<!--二维码-->
+<activity
+    android:name="com.bytedesk.ui.activity.QRCodeActivity"
+    android:screenOrientation="portrait"/>
+
 <!--联系人列表-->
 <activity
-    android:name="com.bytedesk.ui.activity.ContactActivity"
+    android:name="com.bytedesk.ui.activity.ContactSelectActivity"
     android:screenOrientation="portrait"/>
 
 <!--URL浏览器页面-->
@@ -85,6 +95,38 @@ implementation project(':bytedesk-ui')
 
 <!--长连接service-->
 <service android:name="com.bytedesk.paho.android.service.MqttService"/>
+<!--下载录音-->
+<service android:name="com.bytedesk.core.service.BDDownloadService"/>
+<!--录音以及播放-->
+<service android:name="com.bytedesk.ui.recorder.KFRecorderService"/>
+
+<!-- 监听网络变化 -->
+<receiver android:name="com.bytedesk.core.receiver.BDNetworkConnectivityReceiver" >
+    <intent-filter>
+        <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+    </intent-filter>
+</receiver>
+
+<receiver android:name="com.bytedesk.core.receiver.BDBootReceiver" >
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <category android:name="android.intent.category.HOME" />
+    </intent-filter>
+</receiver>
+
+<receiver android:name="com.bytedesk.core.receiver.BDPowerReceiver" >
+    <intent-filter>
+        <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+        <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+    </intent-filter>
+</receiver>
+
+<!-- 监听屏幕解锁 -->
+<receiver android:name="com.bytedesk.core.receiver.BDScreenReceiver">
+    <intent-filter>
+        <action android:name="android.intent.action.USER_PRESENT" />
+    </intent-filter>
+</receiver>
 
 <!-- 完善兼容android N, 24相机访问权限-->
 <!-- FIXME 注意：修改 android:authorities为 ${自己程序的包名applicationId}.provider -->
