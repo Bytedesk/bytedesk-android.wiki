@@ -170,6 +170,8 @@ implementation project(':bytedesk-ui')
 </style>
 ```
 
+## 注册接口
+
 ## 登录接口
 
 - 获取appkey：登录后台->所有设置->应用管理->APP->appkey列
