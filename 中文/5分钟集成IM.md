@@ -124,8 +124,7 @@ anonymousLogin();
 > 第八步：开始客服会话
 
 ```java
-// 打开客服对话界面
-BDUiApi.startWorkGroupChatActivity(context, wId, "工作组客服");
+
 ```
 
 ## 集成完毕
