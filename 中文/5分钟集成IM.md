@@ -49,9 +49,9 @@ android {
 ```java
 // 萝卜丝第三步
 // 加载萝卜丝核心库
-implementation 'com.bytedesk:core:2.0.1'
+implementation 'com.bytedesk:core:2.0.5'
 // 加载萝卜丝默认UI库
-implementation 'com.bytedesk:ui:2.0.1'
+implementation 'com.bytedesk:ui:2.0.5'
 
 // 腾讯QMUI界面库
 // http://qmuiteam.com/android/page/start.html
